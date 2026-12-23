@@ -1,3 +1,13 @@
+import '../tools/anniversary.dart';
+import '../tools/calculator.dart';
+import '../tools/codec.dart';
+import '../tools/date_calc.dart';
+import '../tools/dice.dart';
+import '../tools/lines_tool.dart';
+import '../tools/loan.dart';
+import '../tools/password.dart';
+import '../tools/rmb_upper.dart';
+import '../tools/stopwatch_tool.dart';
 import '../tools/base_convert.dart';
 import '../tools/case_convert.dart';
 import '../tools/color_picker.dart';
@@ -108,5 +118,85 @@ final List<Tool> allTools = [
     glyph: '压',
     category: ToolCategory.image,
     builder: (_) => const ImageCompressTool(),
+  ),
+  Tool(
+    id: 'calc',
+    name: '计算器',
+    desc: '四则运算、括号、百分号',
+    glyph: '算',
+    category: ToolCategory.calc,
+    builder: (_) => const CalculatorTool(),
+  ),
+  Tool(
+    id: 'date',
+    name: '日期计算',
+    desc: '间隔天数、日期加减',
+    glyph: '日',
+    category: ToolCategory.calc,
+    builder: (_) => const DateCalcTool(),
+  ),
+  Tool(
+    id: 'loan',
+    name: '房贷计算',
+    desc: '等额本息、等额本金',
+    glyph: '贷',
+    category: ToolCategory.calc,
+    builder: (_) => const LoanTool(),
+  ),
+  Tool(
+    id: 'rmb',
+    name: '金额大写',
+    desc: '数字金额转中文大写',
+    glyph: '元',
+    category: ToolCategory.text,
+    builder: (_) => const RmbUpperTool(),
+  ),
+  Tool(
+    id: 'codec',
+    name: '编码解码',
+    desc: 'Base64、URL 编码与解码',
+    glyph: '编',
+    category: ToolCategory.text,
+    builder: (_) => const CodecTool(),
+  ),
+  Tool(
+    id: 'lines',
+    name: '文本整理',
+    desc: '去重、排序、去空行、反转',
+    glyph: '理',
+    category: ToolCategory.text,
+    builder: (_) => const LinesTool(),
+  ),
+  Tool(
+    id: 'pwd',
+    name: '密码生成',
+    desc: '随机生成安全的密码',
+    glyph: '密',
+    category: ToolCategory.life,
+    builder: (_) => const PasswordTool(),
+  ),
+  Tool(
+    id: 'stopwatch',
+    name: '秒表',
+    desc: '计时、计次',
+    glyph: '秒',
+    category: ToolCategory.life,
+    builder: (_) => const StopwatchTool(),
+  ),
+  Tool(
+    id: 'days',
+    name: '纪念日',
+    desc: '倒数日与已过天数',
+    glyph: '念',
+    category: ToolCategory.life,
+    builder: (_) => const AnniversaryTool(),
+  ),
+  Tool(
+    id: 'dice',
+    name: '骰子与硬币',
+    desc: '掷骰子、抛硬币、随机数',
+    glyph: '骰',
+    category: ToolCategory.life,
+    builder: (_) => const DiceTool(),
   ),
 ];
