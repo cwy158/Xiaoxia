@@ -1,0 +1,49 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # 仓库里只有 Dart 代码，这里生成 Android 工程骨架（不会覆盖 lib/ 和 pubspec.yaml）
+      - name: Create Android project
+        run: flutter create --org com.example --project-name xiaoxia --platforms=android .
+
+      - name: Set app name
+        run: sed -i 's/android:label="xiaoxia"/android:label="小匣"/' android/app/src/main/AndroidManifest.xml
+
+      - run: flutter pub get
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xiaoxia-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+      # 同时发布到仓库的 Releases 页面，手机上直接点开下载
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: 小匣 build ${{ github.run_number }}
+          files: build/app/outputs/flutter-apk/app-release.apk
